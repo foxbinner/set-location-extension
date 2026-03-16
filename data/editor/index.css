@@ -1,0 +1,166 @@
+/* ── Reset ──────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Tokens ─────────────────────────────────── */
+:root {
+  --bg: #0b0b0c;
+  --surface: #111113;
+  --border: #1d1d20;
+  --text: #dedad4;
+  --muted: #5e5b55;
+  --accent: #c4a47a;
+  --r: 2px;
+}
+
+/* ── Body ───────────────────────────────────── */
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font:
+    13px/1.5 "Inter",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Shell ──────────────────────────────────── */
+.editor-shell {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-height: 100vh;
+}
+
+/* ── Hero ───────────────────────────────────── */
+.editor-hero {
+  position: relative;
+  padding-left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.editor-hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+}
+
+.eyebrow {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.editor-hero h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+#msg {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* ── Form ───────────────────────────────────── */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.editor-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  line-height: 1;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+textarea {
+  width: 100%;
+  flex: 1;
+  min-height: 400px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--text);
+  padding: 16px;
+  font:
+    13px/1.8 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  outline: 0;
+  caret-color: var(--accent);
+  transition: border-color 0.2s ease;
+}
+
+textarea:focus {
+  border-color: var(--accent);
+}
+
+textarea::selection {
+  background: rgba(196, 164, 122, 0.2);
+}
+
+/* ── Actions ────────────────────────────────── */
+#tools {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 0;
+}
+
+input[type="submit"] {
+  height: 36px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: var(--r);
+  background: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+input[type="submit"]:hover {
+  opacity: 0.85;
+}
+
+/* ── Focus ──────────────────────────────────── */
+:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 2px rgba(196, 164, 122, 0.18);
+}
