@@ -26,11 +26,6 @@
         </div>
       </header>
 
-      <div id="status" class="status-line" aria-live="polite" role="status">
-        <span class="dot"></span>
-        <span id="statusText">Ready</span>
-      </div>
-
       <!-- Coordinates form -->
       <form id="coordForm" autocomplete="off">
         <div>
@@ -68,6 +63,7 @@
             placeholder="e.g. Home, Office…"
             spellcheck="false"
           />
+          <p id="labelError" class="field-error" hidden>Label is required.</p>
         </div>
 
         <!-- Current readout -->
@@ -78,7 +74,7 @@
 
         <!-- Actions -->
         <div class="actions">
-          <button type="submit" class="btn primary">
+          <button id="applyButton" type="submit" class="btn primary">
             <svg
               width="11"
               height="11"

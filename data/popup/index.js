@@ -5,12 +5,12 @@ const $ = (id) => document.getElementById(id);
 const el = {
   form: $("coordForm"),
   power: $("power"),
-  status: $("status"),
-  statusText: $("statusText"),
+  apply: $("applyButton"),
   enabled: $("enabled"),
   lat: $("latitude"),
   lng: $("longitude"),
   label: $("labelInput"),
+  labelError: $("labelError"),
   clear: $("clearCoord"),
   refresh: $("refresh"),
   geo: $("geo"),
@@ -30,22 +30,31 @@ const truncNum = (n) => {
 const fmtGeo = (lat, lng) =>
   ok(lat, lng) ? `${truncNum(lat)}, ${truncNum(lng)}` : "N/A";
 
-let flashTimer;
-const flash = (msg, tone = "info") => {
-  if (!el.status || !el.statusText || !msg) return;
-
-  el.statusText.textContent = msg;
-  el.status.classList.remove("success", "error");
-
-  if (tone === "success" || tone === "error") {
-    el.status.classList.add(tone);
-  }
-
-  clearTimeout(flashTimer);
-  flashTimer = setTimeout(() => {
-    el.status.classList.remove("success", "error");
-    el.statusText.textContent = "Ready";
+const defaultApplyContent = el.apply ? el.apply.innerHTML : "Apply";
+let applyTimer;
+const flashApply = (label = "Applied") => {
+  if (!el.apply) return;
+  clearTimeout(applyTimer);
+  el.apply.classList.add("is-success");
+  el.apply.textContent = label;
+  applyTimer = setTimeout(() => {
+    el.apply.classList.remove("is-success");
+    el.apply.innerHTML = defaultApplyContent;
   }, 2200);
+};
+
+const showLabelError = (message = "Label is required") => {
+  if (!el.labelError) return;
+  el.labelError.textContent = message;
+  el.labelError.hidden = false;
+  el.label.setAttribute("aria-invalid", "true");
+};
+
+const clearLabelError = () => {
+  if (!el.labelError) return;
+  el.labelError.hidden = true;
+  el.labelError.textContent = "";
+  el.label.removeAttribute("aria-invalid");
 };
 
 const setPower = (on) => {
@@ -61,6 +70,7 @@ const fillInputs = (lat, lng, label = "") => {
   el.lat.value = ok(lat, lng) ? lat : "";
   el.lng.value = ok(lat, lng) ? lng : "";
   el.label.value = label;
+  clearLabelError();
 };
 
 const parseNum = (v, name, limit) => {
@@ -119,7 +129,6 @@ el.lat.addEventListener("paste", (e) => {
     el.lat.value = parts[0];
     el.lng.value = parts[1];
     el.lng.focus();
-    flash("Coordinates pasted", "success");
   }
 });
 
@@ -127,11 +136,14 @@ el.power.addEventListener("click", async () => {
   const on = !el.power.classList.contains("on");
   await chrome.storage.local.set({ active: on });
   setPower(on);
-  flash(on ? "Engine on" : "Engine off");
 });
 
 el.enabled.addEventListener("change", (e) => {
   chrome.storage.local.set({ enabled: e.target.checked });
+});
+
+el.label.addEventListener("input", () => {
+  if (el.label.value.trim()) clearLabelError();
 });
 
 el.form.addEventListener("submit", async (e) => {
@@ -141,7 +153,13 @@ el.form.addEventListener("submit", async (e) => {
     const lng = parseNum(el.lng.value, "Longitude", 180);
     const label = el.label.value.trim();
     // Fix #7: JS-only validation (no HTML `required` attribute on the field)
-    if (!label) throw Error("Label is required");
+    if (!label) {
+      showLabelError();
+      el.label.focus();
+      return;
+    }
+
+    clearLabelError();
 
     const hist = pushHistory(_history, lat, lng, label);
 
@@ -152,9 +170,9 @@ el.form.addEventListener("submit", async (e) => {
     });
     _history = hist;
     setGeo(lat, lng);
-    flash("Applied ✓", "success");
-  } catch (err) {
-    flash(err?.message || "Unable to apply", "error");
+    flashApply("Applied");
+  } catch {
+    // Validation messages are shown inline when needed.
   }
 });
 
@@ -163,7 +181,6 @@ el.clear.addEventListener("click", async () => {
   // Fix #3: clear all three inputs, not just lat/lng
   fillInputs(-1, -1, "");
   setGeo(-1, -1);
-  flash("Cleared");
 });
 
 el.refresh.addEventListener("click", async () => {
@@ -173,7 +190,6 @@ el.refresh.addEventListener("click", async () => {
   });
   if (tab) {
     chrome.tabs.reload(tab.id);
-    flash("Reloaded ✓", "success");
   }
 });
 

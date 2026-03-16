@@ -152,40 +152,6 @@ body {
 }
 
 /* ── Status line ─────────────────────────────── */
-.status-line {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  min-height: 14px;
-}
-.status-line .dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--muted);
-  flex-shrink: 0;
-  transition:
-    background 0.2s ease,
-    box-shadow 0.2s ease;
-}
-.status-line.success .dot {
-  background: var(--green);
-  box-shadow: 0 0 5px rgba(126, 200, 126, 0.5);
-}
-.status-line.success {
-  color: var(--green);
-}
-.status-line.error .dot {
-  background: var(--red);
-}
-.status-line.error {
-  color: var(--red);
-}
-
 /* ── Divider ─────────────────────────────────── */
 .rule {
   border: 0;
@@ -209,6 +175,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  margin-top: 6px;
 }
 
 .input-grid {
@@ -230,6 +197,17 @@ body {
   line-height: 1;
   color: var(--muted);
   text-transform: uppercase;
+}
+
+.field-error {
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--red);
+  margin-top: 2px;
+}
+
+.field-error[hidden] {
+  display: none;
 }
 
 /* Inputs mirror editor's textarea style */
@@ -258,6 +236,12 @@ body {
 }
 .field input:focus {
   border-color: var(--accent);
+}
+.field input[aria-invalid="true"] {
+  border-color: var(--red);
+}
+.field input[aria-invalid="true"]:focus {
+  border-color: var(--red);
 }
 .field input::selection {
   background: rgba(196, 164, 122, 0.2);
@@ -319,6 +303,10 @@ body {
 
 .btn.primary {
   background: var(--accent);
+  color: var(--bg);
+}
+.btn.primary.is-success {
+  background: var(--green);
   color: var(--bg);
 }
 .btn.primary:hover {

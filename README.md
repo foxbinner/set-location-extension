@@ -127,14 +127,10 @@ liability for misuse.
 
 ---
 
-## 🛡️ Security
+## 🛡️ Security & Third-Party Notices
 
 If you discover a security vulnerability in this extension, please report it
 privately. See [SECURITY.md](SECURITY.md) for instructions.
-
----
-
-## 🧾 Third-Party Notices
 
 This project vendors a domain-parsing helper in [`tld.js`](tld.js).
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for attribution and
