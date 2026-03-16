@@ -1,4 +1,4 @@
-# GeoSpoof — Geolocation Override for Chromium (MV3)
+# 📍 GeoSpoof — Geolocation Override for Chromium (MV3)
 
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue?logo=googlechrome&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Chromium-yellow?logo=googlechrome)
@@ -13,19 +13,19 @@ in the browser — similar to the geolocation override built into
 
 ---
 
-## Features
+## ✨ Features
 
-- Toggle the spoof engine on/off from the toolbar
-- Set latitude, longitude, and a human-readable label with saved history
-- Adjustable randomization offset and accuracy radius (via context menu)
-- Per-site exception list — bypass spoofing on specific domains or URL patterns
-- Optional geolocation-deny mode (report `PERMISSION_DENIED` to pages)
-- Per-tab icon badge showing current state (granted / denied / bypassed / disabled)
-- Quick verification link to BrowserLeaks geolocation test
+- 🔌 Toggle the spoof engine on/off from the toolbar
+- 📌 Set latitude, longitude, and a human-readable label with saved history
+- 🎲 Adjustable randomization offset and accuracy radius (via context menu)
+- 🚫 Per-site exception list — bypass spoofing on specific domains or URL patterns
+- ❌ Optional geolocation-deny mode (report `PERMISSION_DENIED` to pages)
+- 🎨 Per-tab icon badge showing current state (granted / denied / bypassed / disabled)
+- 🔍 Quick verification link to BrowserLeaks geolocation test
 
 ---
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 set-location-extension/
@@ -47,7 +47,7 @@ set-location-extension/
 
 ---
 
-## Installation (Developer Mode)
+## 🚀 Installation (Developer Mode)
 
 1. **Get the source:**
 
@@ -63,7 +63,7 @@ set-location-extension/
 
 ---
 
-## Usage
+## 🗺️ Usage
 
 1. Click the extension icon and turn power **ON**.
 2. Enter coordinates and an optional label, then click **Apply**.
@@ -78,7 +78,7 @@ set-location-extension/
 
 ---
 
-## Permissions
+## 🔐 Permissions
 
 | Permission                  | Why it is needed                                             |
 | --------------------------- | ------------------------------------------------------------ |
@@ -93,7 +93,7 @@ history, passwords, or web requests.
 
 ---
 
-## Privacy
+## 🔒 Privacy
 
 - **No remote communication.** The extension makes zero network requests — no
   telemetry, no analytics, no phone-home endpoints. All logic runs locally.
@@ -108,7 +108,7 @@ history, passwords, or web requests.
 
 ---
 
-## Intended Use & Disclaimer
+## ⚠️ Intended Use & Disclaimer
 
 This project exists for **legitimate purposes**, including:
 
@@ -127,14 +127,14 @@ liability for misuse.
 
 ---
 
-## Security
+## 🛡️ Security
 
 If you discover a security vulnerability in this extension, please report it
 privately. See [SECURITY.md](SECURITY.md) for instructions.
 
 ---
 
-## Third-Party Notices
+## 🧾 Third-Party Notices
 
 This project vendors a domain-parsing helper in [`tld.js`](tld.js).
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for attribution and
@@ -142,7 +142,7 @@ license details.
 
 ---
 
-## Notes
+## 📝 Notes
 
 - Built for **Manifest V3** and the service-worker lifecycle.
 - If your browser does not support the `URLPattern` API, bypass matching falls
@@ -150,7 +150,7 @@ license details.
 
 ---
 
-## License
+## 📄 License
 
 This project is licensed under the **MIT License**. See [LICENSE](LICENSE) for
 details.
